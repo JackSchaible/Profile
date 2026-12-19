@@ -140,37 +140,21 @@ summary:focus-visible {
   white-space: nowrap;
 }
 .mark {
-  position: relative;
-  display: inline-block;
+  display: block;
   width: 32px;
   height: 32px;
-  transform: rotate(-12deg);
-  transition: transform 0.35s;
+  border-radius: 50%;
+  object-fit: cover;
 }
-.mark:after,
-.mark:before,
-.mark i,
-.mark i:after {
-  content: "";
-  width: 6px;
-  height: 100%;
-  background: var(--orange);
-  position: absolute;
-  left: 13px;
-  top: 0;
+.brand:hover .mark,
+.brand:active .mark,
+.brand:focus-visible .mark {
+  animation: mark-spin 0.7s ease-in-out;
 }
-.mark:after {
-  transform: rotate(45deg);
-}
-.mark i {
-  transform: rotate(90deg);
-}
-.mark i:after {
-  left: 0;
-  transform: rotate(45deg);
-}
-.brand:hover .mark {
-  transform: rotate(33deg);
+@keyframes mark-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 .nav {
   gap: 32px;
@@ -1149,6 +1133,9 @@ summary:hover .name {
   }
   * {
     transition: none !important;
+  }
+  .brand .mark {
+    animation: none !important;
   }
 }
 
