@@ -70,8 +70,8 @@ const projects: Project[] = [
       },
     ],
     notes: [
-      "Film credit · *Wildwood* (2026) · Senior Software Engineers. The credit is a credit; it isn’t a claim about which tools were used on that film.",
-      "The example on the home page uses fictional shots. The studio’s tools and production data are private.",
+      "Film credit · *Wildwood* (2026) · Senior Software Engineers.",
+      "The interactive shooting schedule uses fictional production data and original artwork.",
     ],
     stack: ["Rust", "React", "Scala", "Python", "ShotGrid"],
   },
@@ -86,28 +86,28 @@ const projects: Project[] = [
       {
         heading: "Software other teams build on",
         paragraphs: [
-          "I share technical leadership on a shared C#/.NET and AWS platform that several product teams build on. When we change part of it, I work with those teams to figure out which applications need to change first. I help plan the work, assign tasks to developers, guide implementation, and talk through design decisions.",
+          "Through CGI, I work on a large program where I share technical leadership across several development initiatives.",
+          "Much of my work involves a common C#/.NET and AWS platform that several product teams depend on. That means architectural decisions, coordinating changes across applications, assigning work, mentoring developers, and occasionally figuring out how to fix something without breaking six other things in the process.",
         ],
       },
       {
         id: "spec-driven",
         heading: "Building the tools I use to build software",
         paragraphs: [
-          "At CGI we have an internal spec-driven development system: engineers write a specification first, and tooling and AI agents work from it. Another engineer leads the initiative. I’m one of its active technical contributors, and also one of its earliest adopters and beta testers.",
-          "I help shape it across the whole lifecycle: how specifications are written and structured, the tooling that reads and processes them, how AI agents are orchestrated to implement them, and how the results are validated against the spec and its acceptance criteria. I also help refine the methodology around all of that.",
-          "The useful part is the feedback loop. I use the system on real work every week, so I feel the friction before anyone else does, and I can usually tell a rough edge from a design problem. Then I send the fix as a pull request to the shared repository, so the next engineer doesn’t hit the same wall. A lot of that effort goes into the developer experience for the engineers adopting it: what they see on day one, where they get stuck, and what we can take away.",
+          "When I joined the program, we didn’t have the spec-driven development system we use today. We introduced it along the way, and I’ve had a hand in building it ever since.",
+          "A fellow engineer spearheads the initiative. I’ve been involved in everything from designing how specifications are structured and processed to orchestrating AI agents, validating their implementations, and refining the development methodology itself.",
+          "I’m also one of the system’s earliest adopters and beta testers, which makes for an interesting arrangement. Occasionally, a single ticket can turn into two pull requests. One for the feature I was supposed to be building, and another for the tool that made it harder than it needed to be.",
+          "A considerable part of my contribution is figuring out how to make that experience better for the next developer.",
         ],
       },
       {
         heading: "Where else I use AI",
         paragraphs: [
-          "I set up recurring Claude Code tasks for two chores nobody enjoys. One scans our dependencies for known vulnerabilities. The other watches pull requests. Both only get my attention when something is worth it: a vulnerable package that needs a decision, or a pull request that has changed in a way I should look at.",
-          "When I run several development tasks in parallel, I give each one acceptance criteria, then use automated tests to check the results.",
+          "I’ve developed something of a habit of automating things I’d rather not have to remember to do.",
+          "I have recurring Claude Code tasks that monitor dependencies for known vulnerabilities, watch pull requests for changes that warrant my attention, and bring me in when there’s a decision to make.",
+          "I also routinely orchestrate a dozen or more concurrent development sessions, working across features, bug fixes, and pull request reviews, using acceptance criteria and automated testing to validate the results.",
         ],
       },
-    ],
-    notes: [
-      "The spec-driven system is internal. I’m describing my role in it, not its implementation, and client details stay private.",
     ],
     stack: ["C#", ".NET", "AWS", "Claude Code", "Spec-driven development"],
   },
@@ -123,7 +123,7 @@ const projects: Project[] = [
       {
         paragraphs: [
           "I’m building a personal finance app for Canadians. One question I want it to answer is “What’s coming out of my accounts before I get paid again?”",
-          "The app is still in development; what’s live today is the project site. Data comes in through event-driven ingestion, and the app is built with Next.js, AWS CDK, and Aurora PostgreSQL. Next on the list is an AI assistant that watches for changes worth a closer look and sends personalized alerts. That part is planned, not built.",
+          "It’s still in development, and what’s live today is the project site. The architecture is event-driven, so data flows in as it arrives instead of waiting on a nightly sync, and the goal is a quick answer rather than a dashboard you have to decode. Next on the list is an AI assistant that watches for changes worth a closer look and sends personalized alerts before they catch you off guard. That part is planned, not built.",
         ],
       },
     ],
@@ -149,7 +149,7 @@ const projects: Project[] = [
       {
         paragraphs: [
           "Two shows, ten minutes apart. Great, unless it takes fifteen minutes to walk between venues.",
-          "I built FringeQuest, a festival planner that combines a group’s votes, availability, showtimes, and travel times into an itinerary people can actually follow. It’s live and open to anyone who signs up, and it runs on Angular, .NET, AWS Lambda, and DynamoDB.",
+          "I built FringeQuest, a festival planner that combines a group’s votes, availability, showtimes, and travel times into an itinerary people can actually follow. Everyone says what they want to see, the planner works around the real constraints, and nobody has to settle it in the lobby. It’s live and open to anyone who signs up.",
         ],
       },
     ],
