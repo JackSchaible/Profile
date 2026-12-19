@@ -6,9 +6,8 @@ export default function SiteHeader(): React.ReactElement {
   return (
     <header className="wrap site-header">
       <Link className="brand" href="/">
-        <span className="mark" aria-hidden="true">
-          <i />
-        </span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="mark" src="/img/me.jpg" alt="" width={32} height={32} />
         Jack Schaible
       </Link>
       <nav className="nav" aria-label="Main">
