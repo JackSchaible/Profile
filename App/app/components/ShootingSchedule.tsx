@@ -121,7 +121,10 @@ export default function ShootingSchedule(): React.ReactElement {
       : NOTES[slots[selected]].title;
 
   return (
-    <figure aria-label="An interactive, fictional shooting schedule">
+    <figure
+      id="schedule"
+      aria-label="An interactive, fictional shooting schedule"
+    >
       <div className="pad">
         <div className="sheet">
           <div className="board-top">
@@ -135,7 +138,6 @@ export default function ShootingSchedule(): React.ReactElement {
             </button>
           </div>
           <div
-            id="schedule"
             className="schedule"
             role="group"
             aria-label="Fictional film schedule. Select a note, then choose a destination to move it or swap shots."

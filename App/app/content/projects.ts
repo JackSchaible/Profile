@@ -174,13 +174,19 @@ const projects: Project[] = [
     context: "Independent",
     category: "Side project",
     title: "Glyph Editor",
-    dek: "A visual language for D&D spells",
+    dek: "How do you spell Fireball?",
     sections: [
       {
         paragraphs: [
-          "Pick a spell’s properties, adjust the lines and colours, and export a custom glyph. I built the editor with React, TypeScript, SVG, and Canvas.",
+          "Michael, my Dungeon Master, once shared a little book with me called *The Spell Writing Guide* by The Gorilla of Destiny. He thought it would absolutely fascinate me. I built an entire application around it, so I’d say he knows me pretty well.",
+          "In Dungeons & Dragons, every wizard develops their own shorthand for recording spells in their spellbook. What that shorthand actually looks like is largely left to the imagination. The author of this little book took things a step further, devising a system that translates a spell’s properties, like range and damage type, into a glyph using a series of interconnected nodes.",
+          "I turned that system into an interactive editor and took a few creative liberties of my own, adding customizable node arrangements, shapes, line styles, and colours.",
+          "After all, *Fireball* should look different from *Fire Bolt*. But my *Fireball* should look different from yours, too.",
         ],
       },
+    ],
+    notes: [
+      "The spell notation system is by The Gorilla of Destiny. I built Glyph Editor independently, without the author’s involvement or endorsement.",
     ],
     links: [
       {
@@ -193,6 +199,11 @@ const projects: Project[] = [
         href: "https://github.com/JackSchaible/glyph-editor",
         kind: "source",
       },
+      {
+        label: "The Spell Writing Guide",
+        href: "https://www.gorillaofdestiny.com/books-and-compendiums",
+        kind: "site",
+      },
     ],
     stack: ["React", "TypeScript", "SVG", "Canvas"],
   },
@@ -202,11 +213,14 @@ const projects: Project[] = [
     context: "Independent",
     category: "Side project",
     title: "Saturn Recipe Editor",
-    dek: "Visualizing supply chains in a game",
+    dek: "Some assembly required.",
     sections: [
       {
         paragraphs: [
-          "I built a React and Electron editor for game recipes. Changes sync with files on disk, and an SVG diagram shows how ingredients and outputs depend on one another.",
+          "Saturn was my attempt at building a game somewhere between *Factorio* and a colony management simulator.",
+          "Designing a crafting recipe is easy enough. Designing a whole bunch of interconnected recipes and keeping track of what depends on what gets considerably more interesting.",
+          "So I built a little desktop application that let me create and edit recipes, visualize their dependencies as an interactive supply chain, and automatically synchronize changes with the game’s data files.",
+          "I never did finish Saturn. But I think building a tool to help me build a game about building things is very much in the spirit of *Factorio*.",
         ],
       },
     ],
@@ -225,11 +239,15 @@ const projects: Project[] = [
     context: "Workleap",
     category: "Employer",
     title: "Workleap",
-    dek: "Shared React components and a .NET migration",
+    dek: "This could have been a Slack message.",
     sections: [
       {
         paragraphs: [
-          "I helped maintain a .NET Framework product while adding features to the services that were gradually taking over its responsibilities. I also worked on the shared React components used across applications.",
+          "I spent six months working on Officevibe at Workleap, at a time when it often felt like the answer was AI and we were still trying to figure out what the question was.",
+          "When we migrated from Azure DevOps to GitHub, we lost a handy little automation that notified the team on Slack whenever someone opened a pull request.",
+          "Nobody asked me to bring it back. I just thought it was worth having, so I built a replacement. It ended up being used across the entire company.",
+          "It was my favourite thing I built there.",
+          "The trip to Montréal was pretty great, too.",
         ],
       },
     ],
@@ -240,11 +258,15 @@ const projects: Project[] = [
     context: "OneBridge / Irth",
     category: "Employer",
     title: "OneBridge / Irth",
-    dek: "From an operations dashboard to a developer toolkit",
+    dek: "A slightly different kind of pipeline.",
     sections: [
       {
         paragraphs: [
-          "I helped build a control panel for industrial pipeline operators using Angular, .NET, and GraphQL. As the product grew, I worked on a shared component library, documented how to use it, improved CI/CD, and mentored the engineers taking over the work.",
+          "After being laid off from LAIKA, I found myself working on pipelines again. These ones had oil and gas in them.",
+          "OneBridge was a company of about twenty people when I joined. The team tasked with building the next generation of its flagship application was considerably smaller. An architect, a product owner, and me.",
+          "The architect and I built the entire front end and middle tier from scratch. That’s where I picked up a good chunk of my Azure experience. Once we had a working prototype, we brought on an additional development team, and I found myself spending more and more time mentoring engineers, reviewing pull requests, and conducting one-on-ones.",
+          "When Irth acquired OneBridge, our architect wanted to make the interface we’d designed the standard across the company. I helped turn it into a fully documented, themeable component library, complete with published packages, interactive examples, and a Storybook-style component catalogue.",
+          "We’d built the whole thing from scratch. The idea was that nobody else should have to.",
         ],
       },
     ],
@@ -255,14 +277,22 @@ const projects: Project[] = [
     context: "Alberta Motor Association",
     category: "Employer",
     title: "Alberta Motor Association",
-    dek: "Booking roadside service online",
+    dek: "Three months, give or take.",
     sections: [
       {
         paragraphs: [
-          "I helped connect online booking with the software used in service trucks, so members could schedule services like tire changes and battery tests. I also led Angular modernization work and helped move the main site off WordPress.",
+          "I started at AMA building travel supplier microsites. We apparently did a good enough job that we were handed the keys to ama.ab.ca, where I wrote a migration utility to extract content from the old WordPress site and transform it for our in-house CMS.",
+          "I also got remarkably good at building marketing campaign websites in a day or two. Design approvals could take their sweet time. Radio ads, unfortunately, had already been booked.",
+          "Then came one of my favourite sets of requirements.",
+          "*“Make online booking work.”*",
+          "A colleague and I headed down to the tow truck department, met with operators, and investigated the dispatch system. We discovered that the vendor’s REST API was missing functionality we needed to book roadside services. Their timeline for adding it was a fairly emphatic *maybe*.",
+          "So I worked out how their own application communicated with its backend and devised an alternative integration. I documented the approach, and we took it to our CTO for approval.",
+          "He gave us three months to run it while the vendor situation was sorted out.",
+          "I left AMA in 2021. I sometimes wonder if those three months are up yet.",
         ],
       },
     ],
+    stack: ["Angular", "C#", "Azure"],
   },
   {
     id: "pandell",
@@ -270,11 +300,16 @@ const projects: Project[] = [
     context: "Pandell",
     category: "Employer",
     title: "Pandell",
-    dek: "Land management software",
+    dek: "How to get promoted at the Alberta Motor Association.",
     sections: [
       {
         paragraphs: [
-          "I built features for a land management system that stored spatial data in SQL Server. We used a test-driven approach to work with tables and relationships defined in metadata.",
+          "After several years of trying to advance my career at AMA, I finally figured out what I was doing wrong. I was still working there.",
+          "I joined Pandell, where I worked on land management software for the oil and gas industry. My introduction to the company involved a three-week training course on its rather unconventional database architecture.",
+          "The idea was to make everything configurable. Tables, columns, relationships, all defined through metadata. An impressive exercise in abstraction that occasionally required 150 lines of SQL and a small army of common table expressions to accomplish what might otherwise have been a simple *SELECT*.",
+          "A few months later, AMA called and offered me the senior position and pay raise I’d been after.",
+          "I accepted.",
+          "A month later, LAIKA called.",
         ],
       },
     ],
@@ -285,22 +320,40 @@ const projects: Project[] = [
     context: "Independent",
     category: "This site",
     title: "Personal portfolio",
-    dek: "How I put my site together",
+    dek: "How to reschedule the moon.",
     sections: [
       {
         paragraphs: [
-          "My portfolio lives in a Next.js repository and exports as a static site. Every project on this page comes from a single typed content file.",
+          "I’ve had this site since 2013, which is about as long as I’ve been doing this for a living. It’s been through dozens of iterations. In the last one, the first project I featured on my portfolio was my portfolio.",
+          "In my defence, what do you put in a portfolio when so much of your work is under NDA?",
+          "My favourite answer so far is the little shooting schedule at the top of the home page. I can’t give you a tour of Big Boards, the scheduling tool I helped build at LAIKA. But I can give you a much simpler version to play with. Drag the rocket from Monday to Wednesday and you’ve just rescheduled the moon.",
+          "I wrote the previous version myself. This time I had a working prototype up in about half an hour while I was getting my hair done. ChatGPT and Claude wrote most of that first pass.",
+          "Once it was live, I spent the rest of the night making a few minor adjustments.",
+          "One of those was a complete rewrite.",
+          "For reasons that escape me, the site was deploying to GitHub Pages. There was an AWS Amplify app in there somewhere, too. I decided to scrap the whole setup. I designed and built the new one myself, with Amazon S3 behind CloudFront.",
+          "You’ll notice I’ve moved the portfolio down a bit.",
         ],
       },
     ],
     links: [
+      {
+        label: "Try the shooting schedule",
+        href: "/#schedule",
+        kind: "demo",
+      },
       {
         label: "View the portfolio repository",
         href: "https://github.com/JackSchaible/Profile",
         kind: "source",
       },
     ],
-    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Amazon S3",
+      "Amazon CloudFront",
+    ],
   },
 ];
 
