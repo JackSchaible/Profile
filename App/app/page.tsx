@@ -33,7 +33,8 @@ export default function Home(): React.ReactElement {
                 scheduling tool for stop-motion films. If you stick around for
                 the credits of <i>Wildwood</i>, I’m near the very end. These
                 days at CGI, I share technical leadership on a platform other
-                teams build on, and I put Claude Code to work on the chores.
+                teams build on, and I help build the spec-driven AI tooling our
+                developers use.
               </p>
               <div className="actions">
                 <a href="#work" className="primary">

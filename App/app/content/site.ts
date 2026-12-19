@@ -30,5 +30,9 @@ export interface Highlight {
 export const HIGHLIGHTS: Highlight[] = [
   { label: "Feature animation", detail: "LAIKA", href: "#laika" },
   { label: "Shared technical leadership", detail: "CGI", href: "#cgi" },
-  { label: "AI in daily development", detail: "Claude Code", href: "#cgi" },
+  {
+    label: "AI enablement",
+    detail: "Spec-driven development",
+    href: "#spec-driven",
+  },
 ];

@@ -11,9 +11,13 @@ export default function HashOpener(): React.ReactNode {
         return;
       }
       const target = document.querySelector(`[id="${CSS.escape(id)}"]`);
-      if (target instanceof HTMLDetailsElement) {
-        target.open = true;
-        target.scrollIntoView();
+      const details =
+        target instanceof HTMLDetailsElement
+          ? target
+          : target?.closest("details");
+      if (details) {
+        details.open = true;
+        target?.scrollIntoView();
       }
     };
     openFromHash();

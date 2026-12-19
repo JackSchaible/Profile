@@ -7,7 +7,8 @@
  */
 
 export type ProjectGroup = "selected" | "recent" | "archive";
-export type LinkKind = "site" | "source" | "demo";
+export type LinkKind = "launch" | "site" | "source" | "demo";
+export type ProjectStatus = "live" | "in-development";
 
 export interface ProjectLink {
   label: string;
@@ -16,6 +17,8 @@ export interface ProjectLink {
 }
 
 export interface ProjectSection {
+  /** Optional anchor for the heading, e.g. /projects#spec-driven. */
+  id?: string;
   heading?: string;
   paragraphs: string[];
 }
@@ -39,6 +42,8 @@ export interface Project {
   stack?: string[];
   /** Which illustration a recent project uses. */
   art?: "mouen" | "fringequest";
+  /** Shown as a badge on recent projects, so live and in-progress are never confused. */
+  status?: ProjectStatus;
 }
 
 const projects: Project[] = [
@@ -75,8 +80,8 @@ const projects: Project[] = [
     group: "selected",
     context: "CGI",
     category: "Developer experience",
-    title: "What can a coding agent take off my plate?",
-    dek: "How I share technical leadership on a shared platform, and use Claude Code to flag vulnerable dependencies and keep track of pull requests.",
+    title: "Developer experience, AI tooling and a shared platform",
+    dek: "Sharing technical leadership on a platform other teams build on, helping build our internal spec-driven development system, and putting Claude Code to work on the chores.",
     sections: [
       {
         heading: "Software other teams build on",
@@ -85,28 +90,40 @@ const projects: Project[] = [
         ],
       },
       {
-        heading: "Where I use AI",
+        id: "spec-driven",
+        heading: "Building the tools I use to build software",
+        paragraphs: [
+          "At CGI we have an internal spec-driven development system: engineers write a specification first, and tooling and AI agents work from it. Another engineer leads the initiative. I’m one of its active technical contributors, and also one of its earliest adopters and beta testers.",
+          "I help shape it across the whole lifecycle: how specifications are written and structured, the tooling that reads and processes them, how AI agents are orchestrated to implement them, and how the results are validated against the spec and its acceptance criteria. I also help refine the methodology around all of that.",
+          "The useful part is the feedback loop. I use the system on real work every week, so I feel the friction before anyone else does, and I can usually tell a rough edge from a design problem. Then I send the fix as a pull request to the shared repository, so the next engineer doesn’t hit the same wall. A lot of that effort goes into the developer experience for the engineers adopting it: what they see on day one, where they get stuck, and what we can take away.",
+        ],
+      },
+      {
+        heading: "Where else I use AI",
         paragraphs: [
           "I set up recurring Claude Code tasks for two chores nobody enjoys. One scans our dependencies for known vulnerabilities. The other watches pull requests. Both only get my attention when something is worth it: a vulnerable package that needs a decision, or a pull request that has changed in a way I should look at.",
           "When I run several development tasks in parallel, I give each one acceptance criteria, then use automated tests to check the results.",
         ],
       },
     ],
-    notes: ["Client details stay private."],
-    stack: ["C#", ".NET", "AWS", "Claude Code"],
+    notes: [
+      "The spec-driven system is internal. I’m describing my role in it, not its implementation, and client details stay private.",
+    ],
+    stack: ["C#", ".NET", "AWS", "Claude Code", "Spec-driven development"],
   },
   {
     id: "mouen",
     group: "recent",
     context: "Independent",
-    category: "In progress",
+    category: "In development",
     title: "Mouen",
-    dek: "A personal finance app for Canadians.",
+    dek: "A personal finance app for Canadians, in development.",
+    status: "in-development",
     sections: [
       {
         paragraphs: [
           "I’m building a personal finance app for Canadians. One question I want it to answer is “What’s coming out of my accounts before I get paid again?”",
-          "It’s a work in progress. Data comes in through event-driven ingestion, and the app is built with Next.js, AWS CDK, and Aurora PostgreSQL. Next on the list is an AI assistant that watches for changes worth a closer look and sends personalized alerts. That part is planned, not built.",
+          "The app is still in development; what’s live today is the project site. Data comes in through event-driven ingestion, and the app is built with Next.js, AWS CDK, and Aurora PostgreSQL. Next on the list is an AI assistant that watches for changes worth a closer look and sends personalized alerts. That part is planned, not built.",
         ],
       },
     ],
@@ -124,18 +141,24 @@ const projects: Project[] = [
     id: "fringequest",
     group: "recent",
     context: "Independent",
-    category: "Side project",
+    category: "Live app",
     title: "FringeQuest",
-    dek: "A festival planner for groups.",
+    dek: "A live festival planner for groups.",
+    status: "live",
     sections: [
       {
         paragraphs: [
           "Two shows, ten minutes apart. Great, unless it takes fifteen minutes to walk between venues.",
-          "I built a festival planner that combines a group’s votes, availability, showtimes, and travel times into an itinerary people can actually follow. It runs on Angular, .NET, AWS Lambda, and DynamoDB.",
+          "I built FringeQuest, a festival planner that combines a group’s votes, availability, showtimes, and travel times into an itinerary people can actually follow. It’s live and open to anyone who signs up, and it runs on Angular, .NET, AWS Lambda, and DynamoDB.",
         ],
       },
     ],
     links: [
+      {
+        label: "Launch FringeQuest",
+        href: "https://fringequest.app",
+        kind: "launch",
+      },
       {
         label: "View source on GitHub",
         href: "https://github.com/JackSchaible/fringe",

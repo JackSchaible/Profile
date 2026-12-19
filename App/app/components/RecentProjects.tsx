@@ -32,6 +32,11 @@ export default function RecentProjects({
         <article key={project.id} id={project.id}>
           <Art project={project} />
           <h3>{project.title}</h3>
+          {project.status ? (
+            <p className={`status status-${project.status}`}>
+              {project.status === "live" ? "Live app" : "In development"}
+            </p>
+          ) : undefined}
           <ProjectBody project={project} />
         </article>
       ))}

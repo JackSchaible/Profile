@@ -13,7 +13,7 @@ export default function ProjectBody({
   return (
     <>
       {project.sections.map((section, index) => (
-        <div key={section.heading ?? index}>
+        <div key={section.heading ?? index} id={section.id}>
           {showHeadings && section.heading ? (
             <h3>{section.heading}</h3>
           ) : undefined}

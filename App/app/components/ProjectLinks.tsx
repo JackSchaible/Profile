@@ -11,6 +11,7 @@ export default function ProjectLinks({
         <a
           key={link.href}
           href={link.href}
+          className={link.kind === "launch" ? "primary" : undefined}
           target="_blank"
           rel="noopener noreferrer"
         >

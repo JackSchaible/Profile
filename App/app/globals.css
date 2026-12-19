@@ -1151,3 +1151,41 @@ summary:hover .name {
     transition: none !important;
   }
 }
+
+/* Project status badges and primary CTA inside link rows */
+.pair .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font: 400 11px/1.5 var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.status:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.status-live:before {
+  background: #2f9e5b;
+}
+.status-in-development:before {
+  background: transparent;
+  border: 1.5px solid var(--orange);
+}
+.pair .row-links {
+  align-items: center;
+  gap: 12px 24px;
+}
+.row-links a.primary {
+  color: var(--paper);
+  padding: 11px 18px;
+  font-size: 15px;
+}
+.row-links a.primary:hover {
+  text-decoration: none;
+}
