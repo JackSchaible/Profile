@@ -102,18 +102,6 @@ summary:focus-visible {
   width: min(1190px, 88%);
   margin: auto;
 }
-.skip {
-  position: absolute;
-  top: -10rem;
-  background: var(--ink);
-  color: var(--paper);
-  padding: 10px;
-  z-index: 20;
-}
-.skip:focus {
-  top: 6px;
-}
-
 /* Header */
 .site-header {
   display: flex;
@@ -429,6 +417,9 @@ h2 em {
   width: 100%;
   touch-action: manipulation;
   color: inherit;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 .schedule-row .slot:nth-child(2) {
   border-left: 1px solid #b1b5ac;
@@ -498,6 +489,26 @@ h2 em {
     400 5.6cqw/1 var(--font-dm),
     Arial,
     sans-serif;
+}
+.slot.lifted .note {
+  opacity: 0.25;
+}
+/* Follows the finger during a touch drag. Rendered on <body>, so it carries its own container for the cqw sizes. */
+.drag-ghost {
+  position: fixed;
+  height: 0;
+  container-type: inline-size;
+  pointer-events: none;
+  z-index: 50;
+}
+.drag-ghost .note {
+  inset: auto;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  transform: rotate(0deg) scale(1.08);
+  box-shadow: 0 2cqw 2cqw -1cqw #32220b66;
+  transition: none;
 }
 .slot.target,
 .slot.dragover {
