@@ -1,11 +1,26 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import NoteArt from "./NoteArt";
 import { DAYS, INITIAL_SLOTS, NOTES, STAGES } from "../content/schedule";
 
 const COLUMNS = DAYS.length;
 const IDLE_HINT = "Pick a note, then a new spot. Escape cancels.";
+/** Touch: hold this long to pick a note up (so a swipe still scrolls the page). */
+const HOLD_MS = 220;
+/** Touch: moving further than this before the hold ends means "scroll", not "drag". */
+const SLOP_PX = 10;
+
+interface Ghost {
+  x: number;
+  y: number;
+  noteId: number;
+  /** Size of the note, and of the board it sits in (for the cqw-based type sizes). */
+  noteWidth: number;
+  noteHeight: number;
+  boardWidth: number;
+}
 
 const describeSlot = (index: number): string =>
   `${STAGES[Math.floor(index / COLUMNS)]}, ${DAYS[index % COLUMNS]}`;
@@ -21,6 +36,9 @@ export default function ShootingSchedule(): React.ReactElement {
   const [dragFrom, setDragFrom] = useState<number | undefined>();
   const [dragOver, setDragOver] = useState<number | undefined>();
   const [status, setStatus] = useState("");
+  const [ghost, setGhost] = useState<Ghost | undefined>();
+  const [touchFrom, setTouchFrom] = useState<number | undefined>();
+  const suppressClick = useRef(false);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 
   const cancel = useCallback((): void => {
@@ -75,6 +93,126 @@ export default function ShootingSchedule(): React.ReactElement {
     setStatus(
       `${NOTES[note].title} selected. Choose a slot to move or swap, or press Escape to cancel.`,
     );
+  };
+
+  /**
+   * Touch and pen drag. HTML5 drag-and-drop doesn't fire on touch screens, so
+   * this is pointer-event based: hold a note briefly to lift it, drag, release
+   * over a slot. A quick swipe still scrolls the page; a quick tap still selects.
+   */
+  const startTouchDrag = (
+    event: React.PointerEvent<HTMLButtonElement>,
+    index: number,
+  ): void => {
+    const noteId = slots[index];
+    if (
+      event.pointerType === "mouse" ||
+      !event.isPrimary ||
+      noteId === undefined
+    ) {
+      return;
+    }
+    const noteElement = event.currentTarget.querySelector<HTMLElement>(".note");
+    const board = event.currentTarget.closest<HTMLElement>(".pad");
+    if (!noteElement || !board) {
+      return;
+    }
+    const { pointerId } = event;
+    const { title } = NOTES[noteId];
+    const startX = event.clientX;
+    const startY = event.clientY;
+    let x = startX;
+    let y = startY;
+    let dragging = false;
+
+    const slotAt = (px: number, py: number): number | undefined => {
+      const element = document
+        .elementFromPoint(px, py)
+        ?.closest<HTMLElement>("[data-slot]");
+      return element ? Number(element.dataset.slot) : undefined;
+    };
+
+    const timer = globalThis.setTimeout(() => {
+      dragging = true;
+      setSelected(undefined);
+      setTouchFrom(index);
+      setGhost({
+        x,
+        y,
+        noteId,
+        noteWidth: noteElement.offsetWidth,
+        noteHeight: noteElement.offsetHeight,
+        boardWidth: board.offsetWidth,
+      });
+      setDragOver(index);
+      setStatus(`${title} picked up. Drag it to a slot and let go.`);
+    }, HOLD_MS);
+
+    const stop = (): void => {
+      globalThis.clearTimeout(timer);
+      globalThis.removeEventListener("pointermove", onMove);
+      globalThis.removeEventListener("pointerup", onUp);
+      globalThis.removeEventListener("pointercancel", onCancel);
+      globalThis.removeEventListener("touchmove", onTouchMove);
+      setTouchFrom(undefined);
+      setGhost(undefined);
+      setDragOver(undefined);
+    };
+
+    // Once a note is lifted, stop the page from scrolling under the finger.
+    function onTouchMove(touchEvent: TouchEvent): void {
+      if (dragging && touchEvent.cancelable) {
+        touchEvent.preventDefault();
+      }
+    }
+    function onMove(moveEvent: PointerEvent): void {
+      if (moveEvent.pointerId !== pointerId) {
+        return;
+      }
+      x = moveEvent.clientX;
+      y = moveEvent.clientY;
+      if (!dragging) {
+        if (Math.hypot(x - startX, y - startY) > SLOP_PX) {
+          stop(); // it's a scroll, leave it to the browser
+        }
+        return;
+      }
+      setGhost((current) => (current ? { ...current, x, y } : current));
+      setDragOver(slotAt(x, y));
+    }
+    function onUp(upEvent: PointerEvent): void {
+      if (upEvent.pointerId !== pointerId) {
+        return;
+      }
+      const wasDragging = dragging;
+      const target = wasDragging
+        ? slotAt(upEvent.clientX, upEvent.clientY)
+        : undefined;
+      stop();
+      if (!wasDragging) {
+        return; // a tap: the click handler selects as before
+      }
+      // The browser still sends a click after a drag; don't treat it as a tap.
+      suppressClick.current = true;
+      globalThis.setTimeout(() => {
+        suppressClick.current = false;
+      }, 400);
+      if (target === undefined || target === index) {
+        setStatus(`${title} put back.`);
+        return;
+      }
+      place(index, target);
+    }
+    function onCancel(cancelEvent: PointerEvent): void {
+      if (cancelEvent.pointerId === pointerId) {
+        stop();
+      }
+    }
+
+    globalThis.addEventListener("pointermove", onMove);
+    globalThis.addEventListener("pointerup", onUp);
+    globalThis.addEventListener("pointercancel", onCancel);
+    globalThis.addEventListener("touchmove", onTouchMove, { passive: false });
   };
 
   const reset = (): void => {
@@ -172,11 +310,19 @@ export default function ShootingSchedule(): React.ReactElement {
                         buttons.current[index] = element;
                       }}
                       type="button"
-                      className={`slot${selected !== undefined && !isSelected ? " target" : ""}${dragOver === index ? " dragover" : ""}`}
+                      className={`slot${selected !== undefined && !isSelected ? " target" : ""}${dragOver === index ? " dragover" : ""}${touchFrom === index ? " lifted" : ""}`}
                       aria-pressed={isSelected}
                       aria-label={label + action}
+                      data-slot={index}
                       draggable={note !== undefined}
-                      onClick={() => choose(index)}
+                      onPointerDown={(event) => startTouchDrag(event, index)}
+                      onClick={() => {
+                        if (suppressClick.current) {
+                          suppressClick.current = false;
+                          return;
+                        }
+                        choose(index);
+                      }}
                       onKeyDown={(event) => onArrow(event, index)}
                       onDragStart={(event) => {
                         setDragFrom(index);
@@ -236,6 +382,31 @@ export default function ShootingSchedule(): React.ReactElement {
           {status || IDLE_HINT}
         </span>
       </figcaption>
+      {ghost && typeof document !== "undefined"
+        ? createPortal(
+            <span
+              className="drag-ghost"
+              aria-hidden="true"
+              style={{ left: ghost.x, top: ghost.y, width: ghost.boardWidth }}
+            >
+              <span
+                className="note"
+                style={
+                  {
+                    "--sticky": NOTES[ghost.noteId].colour,
+                    "--rot": `${NOTES[ghost.noteId].tilt}deg`,
+                    width: ghost.noteWidth,
+                    height: ghost.noteHeight,
+                  } as React.CSSProperties
+                }
+              >
+                <NoteArt shapes={NOTES[ghost.noteId].art} />
+                <span className="caption">{NOTES[ghost.noteId].title}</span>
+              </span>
+            </span>,
+            document.body,
+          )
+        : undefined}
     </figure>
   );
 }

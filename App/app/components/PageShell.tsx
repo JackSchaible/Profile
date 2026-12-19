@@ -8,9 +8,6 @@ export default function PageShell({
 }): React.ReactElement {
   return (
     <>
-      <a className="skip" href="#main">
-        Skip to content
-      </a>
       <SiteHeader />
       <main id="main">{children}</main>
       <SiteFooter />
