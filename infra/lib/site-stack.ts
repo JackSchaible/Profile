@@ -24,6 +24,8 @@ export class SiteStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props: SiteStackProps) {
     super(scope, id, props);
 
+    const wwwName = `www.${props.domainName}`;
+
     const zone = route53.HostedZone.fromHostedZoneAttributes(this, "Zone", {
       hostedZoneId: props.hostedZoneId,
       zoneName: props.domainName,
@@ -31,6 +33,7 @@ export class SiteStack extends cdk.Stack {
 
     const certificate = new acm.Certificate(this, "Certificate", {
       domainName: props.domainName,
+      subjectAlternativeNames: [wwwName],
       validation: acm.CertificateValidation.fromDns(zone),
     });
 
@@ -50,7 +53,7 @@ export class SiteStack extends cdk.Stack {
     });
 
     const distribution = new cloudfront.Distribution(this, "Distribution", {
-      domainNames: [props.domainName],
+      domainNames: [props.domainName, wwwName],
       certificate,
       defaultRootObject: "index.html",
       minimumProtocolVersion: cloudfront.SecurityPolicyProtocol.TLS_V1_2_2021,
@@ -84,6 +87,17 @@ export class SiteStack extends cdk.Stack {
       );
       new route53.ARecord(this, "AliasA", { zone, target });
       new route53.AaaaRecord(this, "AliasAAAA", { zone, target });
+      // www is served by the same distribution; the viewer function 301s it to the apex.
+      new route53.ARecord(this, "WwwAliasA", {
+        zone,
+        recordName: wwwName,
+        target,
+      });
+      new route53.AaaaRecord(this, "WwwAliasAAAA", {
+        zone,
+        recordName: wwwName,
+        target,
+      });
     }
 
     new cdk.CfnOutput(this, "BucketName", {
