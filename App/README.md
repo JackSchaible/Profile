@@ -17,7 +17,7 @@ The home-page shooting schedule (original art, fictional shots) is data in `app/
 
 Merging a PR to `main` runs `.github/workflows/deploy-site.yml`: `cdk deploy` for `infra/`, then lint, typecheck and build, sync `out/` to S3 (hashed assets immutable, HTML revalidated) and invalidate CloudFront. The bucket and distribution are read from the stack outputs. PRs run `site-checks.yml` (build plus `cdk synth`).
 
-Repo secrets: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_HOSTED_ZONE_ID`. Run `cdk bootstrap aws://<account>/us-east-1` once first. See `infra/README.md`. There is no GitHub Pages deploy.
+AWS auth is GitHub OIDC (no stored keys): set repo variable `AWS_DEPLOY_ROLE_ARN` and secret `AWS_HOSTED_ZONE_ID`. Run `cdk bootstrap aws://<account>/us-east-1` once first. See `infra/README.md`. There is no GitHub Pages deploy.
 
 ## Theme, fonts, licences
 
