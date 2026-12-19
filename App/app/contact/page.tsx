@@ -1,14 +1,18 @@
-"use client";
+import type { Metadata } from "next";
+import ContactSection from "../components/ContactSection";
+import PageShell from "../components/PageShell";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Get in touch with Jack Schaible on LinkedIn or GitHub.",
+  alternates: { canonical: "/" },
+  robots: { index: false, follow: true },
+};
 
-export default function Contact() {
-  const router = useRouter();
-
-  useEffect(() => {
-    router.replace("/under-construction");
-  }, [router]);
-
-  return null;
+export default function Contact(): React.ReactElement {
+  return (
+    <PageShell>
+      <ContactSection />
+    </PageShell>
+  );
 }

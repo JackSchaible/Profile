@@ -1,37 +1,37 @@
 import { dirname } from "path";
 import { fileURLToPath } from "url";
 import { FlatCompat } from "@eslint/eslintrc";
+import js from "@eslint/js";
+import tsPlugin from "@typescript-eslint/eslint-plugin";
+import tsParser from "@typescript-eslint/parser";
+import prettierRecommended from "eslint-plugin-prettier/recommended";
+import unicorn from "eslint-plugin-unicorn";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 const compat = new FlatCompat({
   baseDirectory: __dirname,
+  recommendedConfig: js.configs.recommended,
 });
 
+// The original config mixed legacy "extends" with flat-only plugins, which
+// made `next lint` fail before it checked a single file. Same rules, flat form.
 const eslintConfig = [
-  ...compat.extends(
-    "eslint:recommended",
-    "plugin:@typescript-eslint/recommended",
-    "plugin:@typescript-eslint/recommended-requiring-type-checking",
-    "plugin:unicorn/recommended",
-    "plugin:prettier/recommended",
-    "next/core-web-vitals",
-    "next/typescript"
-  ),
+  { ignores: [".next/**", "out/**", "next-env.d.ts", "*.mjs"] },
+  js.configs.recommended,
+  ...tsPlugin.configs["flat/recommended-type-checked"],
+  unicorn.configs["flat/recommended"],
+  prettierRecommended,
+  ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
     languageOptions: {
-      parser: "@typescript-eslint/parser",
+      parser: tsParser,
       parserOptions: {
         sourceType: "module",
         ecmaVersion: 2022,
         project: "./tsconfig.json",
       },
-    },
-    plugins: {
-      "@typescript-eslint": require("@typescript-eslint/eslint-plugin"),
-      prettier: require("eslint-plugin-prettier"),
-      unicorn: require("eslint-plugin-unicorn"),
     },
     rules: {
       // JavaScript strictness
@@ -68,6 +68,8 @@ const eslintConfig = [
             camelCase: true,
             pascalCase: true,
           },
+          // Next.js requires this exact file name.
+          ignore: [/^not-found\.tsx$/],
         },
       ],
 

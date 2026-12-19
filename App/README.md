@@ -1,25 +1,27 @@
 # Jack Schaible – Portfolio
 
-This is my personal portfolio site, built with Next.js 14 and Tailwind CSS. It showcases my work, skills, and contact information in a modern, accessible, and themeable web app!
+Personal portfolio for [jackschaible.ca](https://jackschaible.ca): Next.js (App Router), TypeScript, Tailwind CSS v4, static export.
 
-## Why I Made This
+## Editing a project
 
-I wanted a portfolio that:
+Every project lives once, in `app/content/projects.ts`. The home page and `/projects` both render from it.
 
-- Looks great and works well on any device
-- Is easy to maintain and extend
-- Lets me show off my projects, tech stack, and experience
-- Supports dark/light mode with a custom theming system
-- Uses modern web best practices (TypeScript, Tailwind, Next.js, FontAwesome)
-- Gives me a place to share my thoughts
+- Edit the object's `title`, `dek`, `sections`, `links` or `stack`. Wrap words in `*asterisks*` for italics.
+- `group` decides where it appears: `selected` (expandable stories), `recent` (cards with artwork) or `archive` (compact list).
+- `id` is the stable anchor (`/projects#laika`). Don't rename it without a good reason.
+- A new `recent` project needs artwork: add a case in `app/components/RecentProjects.tsx`.
 
-## Features
+The home-page shooting schedule (original art, fictional shots) is data in `app/content/schedule.ts`.
 
-- **Responsive design**: Looks great on desktop and mobile
-- **Theme toggle**: Switch between light and dark mode, with custom color variables
-- **Project highlights**: Quick links to my best work, with live and GitHub links
-- **Work-in-progress pages**: Blog, Projects, and Contact pages styled to match the main site
-- **Accessible**: All interactive elements are keyboard and screen reader friendly
+## Deployment
+
+Merging a PR to `main` runs `.github/workflows/deploy-site.yml`: `cdk deploy` for `infra/`, then lint, typecheck and build, sync `out/` to S3 (hashed assets immutable, HTML revalidated) and invalidate CloudFront. The bucket and distribution are read from the stack outputs. PRs run `site-checks.yml` (build plus `cdk synth`).
+
+AWS auth is GitHub OIDC (no stored keys): set repo variable `AWS_DEPLOY_ROLE_ARN` and secret `AWS_HOSTED_ZONE_ID`. Run `cdk bootstrap aws://<account>/us-east-1` once first. See `infra/README.md`. There is no GitHub Pages deploy.
+
+## Theme, fonts, licences
+
+One token set in `app/globals.css`; dark mode is `[data-theme="dark"]`. Fonts (DM Sans, DM Mono, Fraunces, Caveat) are SIL OFL 1.1; the licence text is in `app/fonts/LICENSES.txt` and served at `/licenses/fonts-OFL.txt`.
 
 ## Getting Started
 
