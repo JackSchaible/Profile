@@ -1,0 +1,61 @@
+name: Deploy site to S3/CloudFront
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "App/**"
+      - ".github/workflows/deploy-site.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: App
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: ${{ secrets.AWS_REGION }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: App/package-lock.json
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - run: npm run build
+
+      # The résumé PDF must never be published.
+      - name: Strip files that must not ship
+        run: rm -rf out/doc
+
+      # Hashed assets are immutable; HTML and metadata must revalidate.
+      - name: Upload static assets
+        run: |
+          aws s3 sync out "s3://${{ secrets.AWS_SITE_BUCKET }}" \
+            --exclude "*.html" --exclude "*.txt" --exclude "sitemap.xml" --exclude "robots.txt" \
+            --cache-control "public,max-age=31536000,immutable" --delete
+
+      - name: Upload HTML and metadata
+        run: |
+          aws s3 sync out "s3://${{ secrets.AWS_SITE_BUCKET }}" \
+            --exclude "*" --include "*.html" --include "*.txt" --include "sitemap.xml" --include "robots.txt" \
+            --cache-control "public,max-age=0,must-revalidate" --delete
+
+      - name: Invalidate CloudFront
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }}" \
+            --paths "/*"

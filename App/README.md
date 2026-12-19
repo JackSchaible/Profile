@@ -13,6 +13,10 @@ Every project lives once, in `app/content/projects.ts`. The home page and `/proj
 
 The home-page shooting schedule (original art, fictional shots) is data in `app/content/schedule.ts`.
 
+## Deployment
+
+Pushes to `main` that touch `App/**` run `.github/workflows/deploy-site.yml`: lint, typecheck, build, sync `out/` to S3 (hashed assets immutable, HTML revalidated), then invalidate CloudFront. Repo secrets: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `AWS_SITE_BUCKET`, `AWS_CLOUDFRONT_DISTRIBUTION_ID`. `infra/cloudfront-url-rewrite.js` is the viewer-request function that maps `/projects` to `projects.html`. There is no GitHub Pages deploy.
+
 ## Theme, fonts, licences
 
 One token set in `app/globals.css`; dark mode is `[data-theme="dark"]`. Fonts (DM Sans, DM Mono, Fraunces, Caveat) are SIL OFL 1.1; the licence text is in `app/fonts/LICENSES.txt` and served at `/licenses/fonts-OFL.txt`.
