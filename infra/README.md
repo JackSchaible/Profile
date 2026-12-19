@@ -8,6 +8,6 @@ npx cdk diff   -c hostedZoneId=<zone id>
 npx cdk deploy -c hostedZoneId=<zone id>
 ```
 
-Then set the `BucketName` and `DistributionId` stack outputs as the `AWS_SITE_BUCKET` and `AWS_CLOUDFRONT_DISTRIBUTION_ID` repo secrets. The site files are uploaded by `.github/workflows/deploy-site.yml`, not by CDK.
+CI runs `cdk deploy` on every merge to `main` and reads the `BucketName` and `DistributionId` outputs itself, so no bucket or distribution secrets are needed. Run `npx cdk bootstrap aws://<account>/us-east-1` once before the first deploy. Site files are uploaded by `.github/workflows/deploy-site.yml`, not by CDK.
 
 If apex A/AAAA records for the domain already exist (for example from another stack), deploy with `-c createDnsRecords=false` and move the records yourself once the distribution works. `cloudfront-url-rewrite.js` maps `/projects` to `projects.html`; the stack attaches it as a viewer-request function.
