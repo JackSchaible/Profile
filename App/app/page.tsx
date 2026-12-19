@@ -1,165 +1,110 @@
-"use client";
+import Link from "next/link";
+import ArchiveList from "./components/ArchiveList";
+import HashOpener from "./components/HashOpener";
+import PageShell from "./components/PageShell";
+import ContactSection from "./components/ContactSection";
+import RecentProjects from "./components/RecentProjects";
+import ShootingSchedule from "./components/ShootingSchedule";
+import StoryList from "./components/StoryList";
+import { GITHUB_URL, HIGHLIGHTS } from "./content/site";
+import { projectsByGroup } from "./content/projects";
 
-import Image from "next/image";
-import "./theme.color.css";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faLinkedin, faGithub } from "@fortawesome/free-brands-svg-icons";
-import {
-  faFileText,
-  faExternalLinkAlt,
-} from "@fortawesome/free-solid-svg-icons";
-import "../lib/fontawesome";
-import techStack from "./content/techStack";
-import projects from "./content/projects";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
-import TechPill from "./components/TechPill";
-
-export default function Home() {
+export default function Home(): React.ReactElement {
   return (
-    <div className="min-h-screen bg-gradient-light text-primary flex flex-col">
-      <Header showNavigation={true} />
-      <main className="flex-1 flex flex-col">
-        {/* Hero Section */}
-        <section
-          className="flex flex-col md:flex-row items-center justify-center gap-8 max-w-7xl mx-auto w-full p-8 min-h-[30vh]"
-          aria-labelledby="hero-heading"
-        >
-          <aside className="shrink-0" aria-label="Profile photo">
-            <Image
-              src="/img/profile.jpg"
-              alt="Profile photo"
-              width={200}
-              height={200}
-              className="rounded-full shadow-lg border-4 border-card"
-              priority
-            />
-          </aside>
-          <div className="flex flex-col items-center md:items-start text-center md:text-left max-w-2xl">
-            <h1
-              id="hero-heading"
-              className="text-4xl md:text-5xl font-bold mb-4 text-primary"
-            >
-              Hey there, I'm Jack!
-            </h1>
-            <p className="text-lg md:text-xl text-secondary mb-8 leading-relaxed">
-              I've spent the last decade and change building full-stack systems
-              in C#, Python, and TypeScript, reviewing pull requests, mentoring
-              devs, and keeping projects moving. I care deeply about clean code,
-              clear communication, and not reinventing the wheel unless it's
-              fun.
-            </p>
-            <div className="flex flex-wrap gap-4 justify-center md:justify-start">
-              <a
-                href="https://www.linkedin.com/in/jack-schaible-352a1631"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors duration-200 font-medium"
-              >
-                <FontAwesomeIcon icon={faLinkedin} />
-                LinkedIn
-              </a>
-              <a
-                href="https://github.com/JackSchaible"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-gray-800 hover:bg-gray-900 text-white rounded-lg transition-colors duration-200 font-medium"
-              >
-                <FontAwesomeIcon icon={faGithub} />
-                GitHub
-              </a>
-              <a
-                href="/doc/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors duration-200 font-medium"
-              >
-                <FontAwesomeIcon icon={faFileText} />
-                Resume
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* Tech Stack Section */}
-        <section
-          className="max-w-7xl mx-auto w-full p-8 flex-1 flex flex-col justify-center"
-          aria-labelledby="techstack-heading"
-        >
-          <h2 id="techstack-heading" className="text-2xl font-semibold mb-4">
-            Tech Stack
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {techStack.map((group) => (
-              <article key={group.category}>
-                <h3 className="text-lg font-medium mb-3 text-primary">
-                  {group.category}
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <TechPill key={item} tech={item} />
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* Projects Section */}
-        <section
-          className="max-w-7xl mx-auto w-full p-8 mt-auto"
-          aria-labelledby="projects-heading"
-        >
-          <h2 id="projects-heading" className="text-2xl font-semibold mb-4">
-            Highlights
-          </h2>
-          <div className="flex flex-wrap justify-center gap-6">
-            {projects
-              .filter((p) => p.highlight)
-              .map((project) => (
-                <article
-                  key={project.title}
-                  className="bg-card rounded-xl shadow-md border border-card p-6 max-w-sm w-full flex flex-col justify-between"
+    <>
+      <PageShell>
+        <div className="wrap">
+          <section className="hero" aria-labelledby="intro">
+            <div>
+              <div className="meta">
+                Senior software engineer <span aria-hidden="true" />
+                13+ years <span aria-hidden="true" />
+                Edmonton, AB
+              </div>
+              <h1 id="intro">
+                I build tools for
+                <br />
+                people who
+                <br />
+                <em>make things.</em>
+              </h1>
+              <p className="intro">
+                At LAIKA, I helped turn a hallway full of sticky notes into a
+                scheduling tool for stop-motion films. If you stick around for
+                the credits of <i>Wildwood</i>, I’m near the very end. These
+                days at CGI, I share technical leadership on a platform other
+                teams build on, and I put Claude Code to work on the chores.
+              </p>
+              <div className="actions">
+                <a href="#work" className="primary">
+                  See my work{" "}
+                  <span className="arr" aria-hidden="true">
+                    ↓
+                  </span>
+                </a>
+                <a
+                  className="small-link"
+                  href={GITHUB_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  <div>
-                    <h3 className="font-bold text-lg mb-2 text-primary">
-                      {project.title}
-                    </h3>
-                    <p className="text-secondary text-sm mb-4">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  <div className="flex gap-3">
-                    {project.webLink != null && (
-                      <a
-                        href={project.webLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors duration-200 text-sm font-medium"
-                        aria-label={`Visit ${project.title} website`}
-                      >
-                        <FontAwesomeIcon icon={faExternalLinkAlt} />
-                        Live Demo
-                      </a>
-                    )}
-                    <a
-                      href={project.githubLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-3 py-2 bg-gray-800 hover:bg-gray-900 text-white rounded-lg transition-colors duration-200 text-sm font-medium"
-                      aria-label={`View ${project.title} source code`}
-                    >
-                      <FontAwesomeIcon icon={faGithub} />
-                      GitHub
+                  GitHub{" "}
+                  <span className="arr" aria-hidden="true">
+                    ↗
+                  </span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
+              <ul className="glance" aria-label="At a glance">
+                {HIGHLIGHTS.map((item) => (
+                  <li key={item.label}>
+                    <a href={item.href}>
+                      <b>{item.label}</b>
+                      <span>{item.detail}</span>
                     </a>
-                  </div>
-                </article>
-              ))}
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <ShootingSchedule />
+          </section>
+
+          <section id="work" className="work" aria-labelledby="work-heading">
+            <div className="whead">
+              <h2 id="work-heading">Selected work</h2>
+              <nav aria-label="More work">
+                <Link className="small-link caps" href="/projects">
+                  All projects <span aria-hidden="true">→</span>
+                </Link>
+                <a className="small-link caps" href="#archive">
+                  More work <span aria-hidden="true">↓</span>
+                </a>
+              </nav>
+            </div>
+            <StoryList projects={projectsByGroup("selected")} />
+          </section>
+
+          <section
+            id="projects"
+            className="projects"
+            aria-labelledby="projects-heading"
+          >
+            <h2 id="projects-heading">On my own time</h2>
+            <RecentProjects projects={projectsByGroup("recent")} />
+          </section>
+
+          <section
+            id="archive"
+            className="archive"
+            aria-labelledby="archive-heading"
+          >
+            <h2 id="archive-heading">More work</h2>
+            <ArchiveList projects={projectsByGroup("archive")} />
+          </section>
+        </div>
+        <ContactSection />
+      </PageShell>
+      <HashOpener />
+    </>
   );
 }

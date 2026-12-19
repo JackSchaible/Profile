@@ -1,6 +1,13 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 
 interface ThemeContextType {
   isDark: boolean;
@@ -9,55 +16,48 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
+/**
+ * Inline script run before first paint (see layout.tsx) sets data-theme from
+ * localStorage or the system preference. This provider keeps React in step
+ * with it and persists changes under the same "theme" key as before.
+ */
+export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;if(d)document.documentElement.dataset.theme="dark"}catch(e){}})()`;
+
+export function ThemeProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}): React.ReactElement {
   const [isDark, setIsDark] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Check for saved theme preference or default to system preference
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme === "dark") {
-      setIsDark(true);
-    } else if (savedTheme === "light") {
-      setIsDark(false);
-    } else {
-      // No saved preference, use system preference
-      const prefersDark = window.matchMedia(
-        "(prefers-color-scheme: dark)",
-      ).matches;
-      setIsDark(prefersDark);
-    }
-    setMounted(true);
+    // Sync from whatever the init script applied.
+    setIsDark(document.documentElement.dataset.theme === "dark");
   }, []);
 
-  useEffect(() => {
-    if (!mounted) return;
-
-    // Save theme preference and apply to document
-    localStorage.setItem("theme", isDark ? "dark" : "light");
-
-    // Apply theme to document root
-    if (isDark) {
-      document.documentElement.setAttribute("data-theme", "dark");
-      document.documentElement.classList.add("dark");
+  const toggleTheme = useCallback((): void => {
+    const next = !isDark;
+    setIsDark(next);
+    if (next) {
+      document.documentElement.dataset.theme = "dark";
     } else {
-      document.documentElement.removeAttribute("data-theme");
-      document.documentElement.classList.remove("dark");
+      delete document.documentElement.dataset.theme;
     }
-  }, [isDark, mounted]);
+    try {
+      localStorage.setItem("theme", next ? "dark" : "light");
+    } catch {
+      // Storage can be unavailable (private mode); the toggle still works.
+    }
+  }, [isDark]);
 
-  const toggleTheme = () => {
-    setIsDark(!isDark);
-  };
+  const value = useMemo(() => ({ isDark, toggleTheme }), [isDark, toggleTheme]);
 
   return (
-    <ThemeContext.Provider value={{ isDark, toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
+    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );
 }
 
-export function useTheme() {
+export function useTheme(): ThemeContextType {
   const context = useContext(ThemeContext);
   if (context === undefined) {
     throw new Error("useTheme must be used within a ThemeProvider");
