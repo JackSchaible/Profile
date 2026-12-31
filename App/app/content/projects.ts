@@ -112,6 +112,41 @@ const projects: Project[] = [
     stack: ["C#", ".NET", "AWS", "Claude Code", "Spec-driven development"],
   },
   {
+    id: "animation-pipeline",
+    group: "selected",
+    context: "Independent",
+    category: "Production R&D",
+    title: "I wanted to make a film. I ended up building tools.",
+    dek: "An experimental animation pipeline, from character development to a rendered pilot sequence.",
+    sections: [
+      {
+        heading: "The other side of the production pipeline",
+        paragraphs: [
+          "I’ve been writing a science fiction story for years. Over the holidays, I started exploring what it would take to turn it into an animated film. Having worked on production software at LAIKA, I was curious what those problems would look like from the other side of the screen.",
+          "Generating a convincing picture of a character is one thing. Keeping that character recognizable across an entire film is another. I’ve experimented with image generation, character-specific LoRAs and reusable 3D assets, with consistency and creative control as the criteria for choosing between them.",
+        ],
+      },
+      {
+        heading: "The artist would rather be writing",
+        paragraphs: [
+          "I spent an unreasonable amount of time trying to get a character’s hair right. Eventually, I had Claude Code build a dedicated shader lab so I could explore different looks without treating every material adjustment as a new modelling task.",
+          "That’s the sort of problem I find interesting as an engineer: identifying the part of a creative workflow that keeps getting in the way, then designing a tool around the decisions the artist actually needs to make.",
+        ],
+      },
+      {
+        heading: "From a script to a shot",
+        paragraphs: [
+          "I’m organizing production around sequence and shot identifiers, shared asset references, shot-specific requirements and explicit acceptance criteria. I own the creative decisions, use ChatGPT for design and critique, and direct Claude Code’s technical implementation.",
+          "The first pilot sequence has been rendered and revised. The next engineering questions are how to make shared asset updates safe, how to pin versions for individual shots, and how to make rendering and export reproducible. Those are active areas of investigation, not finished infrastructure.",
+        ],
+      },
+    ],
+    notes: [
+      "Ongoing independent R&D, started December 2026. The underlying story and production repository are private. Technical implementation is AI-assisted.",
+    ],
+    stack: ["Blender", "Godot", "ComfyUI", "Claude Code"],
+  },
+  {
     id: "mouen",
     group: "recent",
     context: "Independent",
