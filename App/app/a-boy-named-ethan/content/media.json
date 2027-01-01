@@ -1,7 +1,7 @@
 {
   "portrait": {
     "chapter": "opening",
-    "approved": false,
+    "approved": true,
     "creator": "AI-generated; supplied by Jack",
     "source": "supplied/opening-portrait/ethan-opening-portrait.webp",
     "crop": {
@@ -14,22 +14,22 @@
   },
   "environment": {
     "chapter": "chapter-1",
-    "approved": false,
+    "approved": true,
     "creator": "Jack Schaible",
     "source": "supplied/Assets/01 Homestead/procgen-building.webp",
     "alt": "A grey building on stilts standing on green, procedurally generated terrain in the Homestead prototype."
   },
   "concept": {
     "chapter": "chapter-1",
-    "approved": false,
+    "approved": true,
     "creator": "Davilade (Fiverr)",
     "source": "supplied/Assets/02 Original concept/Ethan -neutral-.webp",
     "alt": "Illustration of Ethan from the front and back: short blond hair, a dark jacket with a green hood, a shoulder strap and grey boots."
   },
   "model": {
     "chapter": "chapter-1",
-    "approved": false,
-    "creator": "van.jo.bi",
+    "approved": true,
+    "creator": "Commissioned; attribution pending",
     "source": "supplied/Assets/01 Homestead/original-ethan.webp",
     "crop": {
       "left": 230,
@@ -41,21 +41,21 @@
   },
   "sketchSide": {
     "chapter": "chapter-1",
-    "approved": false,
-    "creator": "Unconfirmed",
+    "approved": true,
+    "creator": "Jack Schaible",
     "source": "supplied/Assets/01 Homestead/live-work-side.webp",
     "alt": "Pencil sketch of the side of the live-work building, a box with a window standing on two jointed legs."
   },
   "sketchFront": {
     "chapter": "chapter-1",
-    "approved": false,
-    "creator": "Unconfirmed",
+    "approved": true,
+    "creator": "Jack Schaible",
     "source": "supplied/Assets/01 Homestead/live-work-front.webp",
     "alt": "Pencil sketch of the front of the live-work building, showing a door, rails and two jointed legs."
   },
   "building": {
     "chapter": "chapter-1",
-    "approved": false,
+    "approved": true,
     "creator": "Unconfirmed",
     "source": "supplied/Assets/01 Homestead/building_angle.webp",
     "alt": "3D model of the live-work building: a grey box with rails, on jointed legs, with a ramp to the ground."
