@@ -29,7 +29,7 @@ export const CHAPTER_1 = {
       "I’m a software developer. I could build a procedural terrain generator, simulate a colony and program the behaviour of its inhabitants. What I couldn’t do was draw the person I wanted the player to inhabit.",
       "So I commissioned an artist.",
       "I had a fairly clear picture of Ethan in my head. I wanted him to look innocent, sympathetic and approachable. I knew what I wanted the audience to feel when they looked at him. What I didn’t know was how to communicate that to someone who couldn’t see what I was imagining.",
-      "When the illustration came back, I was disappointed.",
+      "When the illustration came back, I was… disappointed.",
     ],
     afterIllustration: [
       "Looking back, I don’t think I knew how to commission a character. I’d selected an artist without really understanding whether his artistic style was suited to what I wanted. I was asking him to realize a very particular vision, potentially outside his artistic range, without having the vocabulary to explain what made that vision so particular.",
