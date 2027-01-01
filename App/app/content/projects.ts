@@ -154,13 +154,41 @@ const projects: Project[] = [
     title: "A boy named Ethan",
     dek: "Six years of creative ambition, abandoned games, production experiments, and trying to bring one character to life.",
     sections: [
-      { heading: "Homestead · 2020", paragraphs: ["I started with a colony simulator and a character I wanted to bring to life. I commissioned concept art and a 3D model, then learned enough about rigging and animation to get him walking around in Unity."] },
-      { heading: "The Orange Protocol", paragraphs: ["The character outlived the game. I wrote a science fiction story, experimented with illustrated cinematics, commissioned more character models, and eventually tried eight-direction isometric sprites. Each approach taught me something about the cost of creative production."] },
-      { heading: "Stay with Me · 2025", paragraphs: ["I realized I could tell the story without making a game. I stripped away encounters that existed to support gameplay, broke the narrative into beats and chapter outlines, and began writing a novel."] },
-      { heading: "Gliese", paragraphs: ["A small sandwich shop simulator became another opportunity to put Ethan in a game. I released an alpha in 2026, then studied environment previsualization, drew floor plans and modelled props for a redesign."] },
-      { heading: "December 2026", paragraphs: ["An experiment with Claude Code and a space MMO called Meridian led me back to character production. New reference illustrations finally captured the character I had been imagining for years. I liked one of them enough to have it printed and laminated. I carry it with me.", "I tried image-to-3D generation and eventually adopted an existing CC0 base mesh. With AI-assisted modelling, rigging and custom tools, I produced a short animated pilot. I still don’t know whether I want to make a film. What matters is that I can explore that possibility, and that I’m writing again."] },
+      {
+        heading: "Homestead · 2020",
+        paragraphs: [
+          "I started with a colony simulator and a character I wanted to bring to life. I commissioned concept art and a 3D model, then learned enough about rigging and animation to get him walking around in Unity.",
+        ],
+      },
+      {
+        heading: "The Orange Protocol",
+        paragraphs: [
+          "The character outlived the game. I wrote a science fiction story, experimented with illustrated cinematics, commissioned more character models, and eventually tried eight-direction isometric sprites. Each approach taught me something about the cost of creative production.",
+        ],
+      },
+      {
+        heading: "Stay with Me · 2025",
+        paragraphs: [
+          "I realized I could tell the story without making a game. I stripped away encounters that existed to support gameplay, broke the narrative into beats and chapter outlines, and began writing a novel.",
+        ],
+      },
+      {
+        heading: "Gliese",
+        paragraphs: [
+          "A small sandwich shop simulator became another opportunity to put Ethan in a game. I released an alpha in 2026, then studied environment previsualization, drew floor plans and modelled props for a redesign.",
+        ],
+      },
+      {
+        heading: "December 2026",
+        paragraphs: [
+          "An experiment with Claude Code and a space MMO called Meridian led me back to character production. New reference illustrations finally captured the character I had been imagining for years. I liked one of them enough to have it printed and laminated. I carry it with me.",
+          "I tried image-to-3D generation and eventually adopted an existing CC0 base mesh. With AI-assisted modelling, rigging and custom tools, I produced a short animated pilot. I still don’t know whether I want to make a film. What matters is that I can explore that possibility, and that I’m writing again.",
+        ],
+      },
     ],
-    notes: ["Retrospective in development. Original concept illustration commissioned from Davilade. Historical dates and additional artwork credits to be verified."],
+    notes: [
+      "Retrospective in development. Original concept illustration commissioned from Davilade. Historical dates and additional artwork credits to be verified.",
+    ],
   },
   {
     id: "mouen",
