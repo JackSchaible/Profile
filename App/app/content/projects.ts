@@ -112,6 +112,92 @@ const projects: Project[] = [
     stack: ["C#", ".NET", "AWS", "Claude Code", "Spec-driven development"],
   },
   {
+    id: "animation-pipeline",
+    group: "selected",
+    context: "Independent",
+    category: "Production R&D",
+    title: "Exploring animation by building production tools.",
+    dek: "An experimental animation pipeline, from character development to a rendered pilot sequence.",
+    sections: [
+      {
+        heading: "The other side of the production pipeline",
+        paragraphs: [
+          "I’ve been writing a science fiction story for years. Over the holidays, I started exploring what it would take to turn it into an animated film. Having worked on production software at LAIKA, I was curious what those problems would look like from the other side of the screen.",
+          "Generating a convincing picture of a character is one thing. Keeping that character recognizable across an entire film is another. I’ve experimented with image generation, character-specific LoRAs and reusable 3D assets, with consistency and creative control as the criteria for choosing between them.",
+        ],
+      },
+      {
+        heading: "The artist would rather be writing",
+        paragraphs: [
+          "I spent an unreasonable amount of time trying to get a character’s hair right. Eventually, I had Claude Code build a dedicated shader lab so I could explore different looks without treating every material adjustment as a new modelling task.",
+          "That’s the sort of problem I find interesting as an engineer: identifying the part of a creative workflow that keeps getting in the way, then designing a tool around the decisions the artist actually needs to make.",
+        ],
+      },
+      {
+        heading: "From a script to a shot",
+        paragraphs: [
+          "I’m organizing production around sequence and shot identifiers, shared asset references, shot-specific requirements and explicit acceptance criteria. I own the creative decisions, use ChatGPT for design and critique, and direct Claude Code’s technical implementation.",
+          "The first pilot sequence has been rendered and revised. The next engineering questions are how to make shared asset updates safe, how to pin versions for individual shots, and how to make rendering and export reproducible. Those are active areas of investigation, not finished infrastructure.",
+        ],
+      },
+    ],
+    notes: [
+      "Ongoing independent R&D, started December 2026. The underlying story and production repository are private. Technical implementation is AI-assisted.",
+    ],
+    stack: ["Blender", "Godot", "ComfyUI", "Claude Code"],
+  },
+  {
+    id: "a-boy-named-ethan",
+    group: "selected",
+    context: "Independent",
+    category: "Creative retrospective",
+    title: "A boy named Ethan",
+    dek: "Six years of creative ambition, abandoned games, production experiments, and trying to bring one character to life.",
+    sections: [
+      {
+        heading: "Homestead · 2020",
+        paragraphs: [
+          "I started with a colony simulator and a character I wanted to bring to life. I commissioned concept art and a 3D model, then learned enough about rigging and animation to get him walking around in Unity.",
+        ],
+      },
+      {
+        heading: "The Orange Protocol",
+        paragraphs: [
+          "The character outlived the game. I wrote a science fiction story, experimented with illustrated cinematics, commissioned more character models, and eventually tried eight-direction isometric sprites. Each approach taught me something about the cost of creative production.",
+        ],
+      },
+      {
+        heading: "Stay with Me · 2025",
+        paragraphs: [
+          "I realized I could tell the story without making a game. I stripped away encounters that existed to support gameplay, broke the narrative into beats and chapter outlines, and began writing a novel.",
+        ],
+      },
+      {
+        heading: "Gliese",
+        paragraphs: [
+          "A small sandwich shop simulator became another opportunity to put Ethan in a game. I released an alpha in 2026, then studied environment previsualization, drew floor plans and modelled props for a redesign.",
+        ],
+      },
+      {
+        heading: "December 2026",
+        paragraphs: [
+          "An experiment with Claude Code and a space MMO called Meridian led me back to character production. New reference illustrations finally captured the character I had been imagining for years. I liked one of them enough to have it printed and laminated. I carry it with me.",
+          "I tried image-to-3D generation and eventually adopted an existing CC0 base mesh. With AI-assisted modelling, rigging and custom tools, I produced a short animated pilot. I still don’t know whether I want to make a film. What matters is that I can explore that possibility, and that I’m writing again.",
+        ],
+      },
+    ],
+    links: [
+      {
+        label: "Read the retrospective",
+        href: "/a-boy-named-ethan",
+        kind: "site",
+      },
+    ],
+    notes: [
+      "Retrospective in development. Original concept illustration commissioned from Davilade. Historical dates and additional artwork credits to be verified.",
+    ],
+  },
+  {
     id: "mouen",
     group: "recent",
     context: "Independent",

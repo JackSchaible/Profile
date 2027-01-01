@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Retrospective media not yet approved for publication (approved: public/ethan/)
+/public/ethan-preview/

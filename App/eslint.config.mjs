@@ -18,7 +18,7 @@ const compat = new FlatCompat({
 // The original config mixed legacy "extends" with flat-only plugins, which
 // made `next lint` fail before it checked a single file. Same rules, flat form.
 const eslintConfig = [
-  { ignores: [".next/**", "out/**", "next-env.d.ts", "*.mjs"] },
+  { ignores: [".next/**", "out/**", "next-env.d.ts", "**/*.mjs"] },
   js.configs.recommended,
   ...tsPlugin.configs["flat/recommended-type-checked"],
   unicorn.configs["flat/recommended"],

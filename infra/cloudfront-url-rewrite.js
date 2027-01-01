@@ -6,7 +6,7 @@
 // Add new top-level pages to ROUTES. Paths with a file extension are never
 // redirected, so missing assets still fall through to the custom error
 // responses: 403 and 404 -> /404.html, response code 404.
-var ROUTES = ["/projects", "/blog", "/contact"];
+var ROUTES = ["/projects", "/blog", "/contact", "/a-boy-named-ethan"];
 
 function handler(event) {
   var request = event.request;

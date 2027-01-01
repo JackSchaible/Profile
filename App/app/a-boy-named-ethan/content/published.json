@@ -1,0 +1,121 @@
+{
+  "portrait": {
+    "width": 840,
+    "height": 941,
+    "sources": [
+      {
+        "src": "/ethan/opening/portrait-640.18ff63ae.webp",
+        "width": 640
+      },
+      {
+        "src": "/ethan/opening/portrait-840.9516988f.webp",
+        "width": 840
+      }
+    ],
+    "source": "supplied/opening-portrait/ethan-opening-portrait.webp",
+    "sourceSha256": "1cdf758f8872d1410260227994bb20410cbc1be6893459d21d15937aeaa758cc",
+    "creator": "AI-generated; supplied by Jack"
+  },
+  "environment": {
+    "width": 1920,
+    "height": 1080,
+    "sources": [
+      {
+        "src": "/ethan/chapter-1/environment-640.e4b9386e.webp",
+        "width": 640
+      },
+      {
+        "src": "/ethan/chapter-1/environment-1280.a59e2f95.webp",
+        "width": 1280
+      },
+      {
+        "src": "/ethan/chapter-1/environment-1920.623e4ec4.webp",
+        "width": 1920
+      }
+    ],
+    "source": "supplied/Assets/01 Homestead/procgen-building.webp",
+    "sourceSha256": "f5131604a4af808e2e3f0f9ff1916eb0e6ee38dede196caa6c76c0699bf9ce30",
+    "creator": "Jack Schaible"
+  },
+  "concept": {
+    "width": 2048,
+    "height": 1792,
+    "sources": [
+      {
+        "src": "/ethan/chapter-1/concept-640.5deee94f.webp",
+        "width": 640
+      },
+      {
+        "src": "/ethan/chapter-1/concept-1280.72cd4904.webp",
+        "width": 1280
+      },
+      {
+        "src": "/ethan/chapter-1/concept-2048.aef4af5e.webp",
+        "width": 2048
+      }
+    ],
+    "source": "supplied/Assets/02 Original concept/Ethan -neutral-.webp",
+    "sourceSha256": "e002e25744d91325043d8f499249ed188b9413bc26824f26d96ceb29b41a5992",
+    "creator": "Davilade (Fiverr)"
+  },
+  "model": {
+    "width": 740,
+    "height": 920,
+    "sources": [
+      {
+        "src": "/ethan/chapter-1/model-640.11e04e6a.webp",
+        "width": 640
+      },
+      {
+        "src": "/ethan/chapter-1/model-740.732509a5.webp",
+        "width": 740
+      }
+    ],
+    "source": "supplied/Assets/01 Homestead/original-ethan.webp",
+    "sourceSha256": "eb16d2886a696b8a794d3eac5070e2697f8c32451658e373f32f6896f63253d7",
+    "creator": "van.jo.bi"
+  },
+  "sketchSide": {
+    "width": 351,
+    "height": 298,
+    "sources": [
+      {
+        "src": "/ethan/chapter-1/sketchSide-351.a286c421.webp",
+        "width": 351
+      }
+    ],
+    "source": "supplied/Assets/01 Homestead/live-work-side.webp",
+    "sourceSha256": "ee7c892e2b52a63227dca168feaf8e911259411df07e1681d6b864c5fbc67339",
+    "creator": "Jack Schaible"
+  },
+  "sketchFront": {
+    "width": 529,
+    "height": 353,
+    "sources": [
+      {
+        "src": "/ethan/chapter-1/sketchFront-529.fdd8027d.webp",
+        "width": 529
+      }
+    ],
+    "source": "supplied/Assets/01 Homestead/live-work-front.webp",
+    "sourceSha256": "25e9c61852c02efc9b9c1762438b6627bdaed4c4e6494f4fd62ea65c4dcb8694",
+    "creator": "Jack Schaible"
+  },
+  "building": {
+    "width": 1200,
+    "height": 1200,
+    "sources": [
+      {
+        "src": "/ethan/chapter-1/building-640.9aec40f9.webp",
+        "width": 640
+      },
+      {
+        "src": "/ethan/chapter-1/building-1200.3d4b669d.webp",
+        "width": 1200
+      }
+    ],
+    "source": "supplied/Assets/01 Homestead/building_angle.webp",
+    "sourceSha256": "3083ded47e839fab27b03600f936afec4b89b5e05f3aeef0c39030acf64f5f21",
+    "creator": "Unconfirmed"
+  }
+}
