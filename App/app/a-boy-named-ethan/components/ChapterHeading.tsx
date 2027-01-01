@@ -1,18 +1,14 @@
+import type { Chapter } from "../content";
+
 export default function ChapterHeading({
-  number,
-  title,
-  period,
-  project,
+  chapter: { id, number, title, period, project },
 }: {
-  number: number;
-  title: string;
-  period: string;
-  project: string;
+  chapter: Chapter;
 }): React.ReactElement {
   return (
     <header className="chapter-heading prose">
       <p className="caps">Chapter {number}</p>
-      <h2 id={`chapter-${number}-title`}>{title}</h2>
+      <h2 id={`${id}-title`}>{title}</h2>
       <dl className="caps">
         <div>
           <dt>Period</dt>

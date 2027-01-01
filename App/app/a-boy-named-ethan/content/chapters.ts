@@ -17,9 +17,6 @@ export const OPENING = {
 };
 
 export const CHAPTER_1 = {
-  title: "Where it began",
-  period: "2020",
-  project: "Homestead",
   premise: [
     "Ethan wasn’t supposed to be the subject of a novel. He wasn’t supposed to be in a film, either. He was supposed to be in a colony simulator.",
     "In 2020, I started working on a game called *Homestead*. The premise was that a group of colonists had arrived on a distant planet, unaware that the planet itself was alive. Its immune system was responding to their presence, and they were getting sick.",

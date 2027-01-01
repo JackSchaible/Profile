@@ -6,6 +6,7 @@ import Compare from "./components/Compare";
 import Figure from "./components/Figure";
 import Prose from "./components/Prose";
 import StageGallery from "./components/StageGallery";
+import { HOMESTEAD_CHAPTER, OPENING_CHAPTER, navChapters } from "./content";
 import { CHAPTER_1, OPENING } from "./content/chapters";
 import { getMedia } from "./lib/media";
 import "./retrospective.css";
@@ -21,19 +22,18 @@ export const metadata: Metadata = {
 export default function Retrospective(): React.ReactElement {
   return (
     <PageShell>
-      <ChapterNav
-        chapters={[
-          { id: "opening", label: "Opening" },
-          { id: "chapter-1", label: `1. ${CHAPTER_1.title}` },
-        ]}
-      />
+      <ChapterNav chapters={navChapters()} />
       <noscript>
         <style>{`.stages{display:none}.retro .stage[hidden]{display:block!important;margin-top:28px}`}</style>
       </noscript>
       <article className="retro wrap">
-        <header id="opening" className="opening">
+        <section
+          id={OPENING_CHAPTER.id}
+          className="opening"
+          aria-labelledby="opening-title"
+        >
           <div className="opening-title">
-            <h1>{OPENING.title}</h1>
+            <h1 id="opening-title">{OPENING.title}</h1>
             <p className="subtitle">{OPENING.subtitle}</p>
           </div>
           <Figure
@@ -44,15 +44,13 @@ export default function Retrospective(): React.ReactElement {
             eager
           />
           <Prose paragraphs={OPENING.paragraphs} />
-        </header>
+        </section>
 
-        <section id="chapter-1" aria-labelledby="chapter-1-title">
-          <ChapterHeading
-            number={1}
-            title={CHAPTER_1.title}
-            period={CHAPTER_1.period}
-            project={CHAPTER_1.project}
-          />
+        <section
+          id={HOMESTEAD_CHAPTER.id}
+          aria-labelledby={`${HOMESTEAD_CHAPTER.id}-title`}
+        >
+          <ChapterHeading chapter={HOMESTEAD_CHAPTER} />
           <Prose paragraphs={CHAPTER_1.premise} />
           <Figure
             className="exhibit"

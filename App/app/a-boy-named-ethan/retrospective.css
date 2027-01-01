@@ -7,22 +7,62 @@
   border-bottom: 1px solid var(--line);
 }
 .chapter-nav ol {
-  display: flex;
-  gap: 28px;
-  margin-block: 0;
-  padding: 12px 0;
+  margin: 0;
+  padding: 0;
   list-style: none;
-  overflow-x: auto;
-  white-space: nowrap;
+}
+.chapter-nav a {
+  display: inline-block;
+  padding: 13px 0 11px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
 }
 .chapter-nav a:hover {
   color: var(--accent);
 }
+.chapter-nav a[aria-current] {
+  color: var(--ink);
+  border-bottom-color: currentColor;
+}
+.chapter-row ol {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 28px;
+}
+.chapter-select {
+  display: none;
+}
+.chapter-select summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+.chapter-select summary::-webkit-details-marker {
+  display: none;
+}
+.chapter-select summary::after {
+  content: "+";
+  font-size: 18px;
+}
+.chapter-select[open] summary::after {
+  content: "\2212";
+}
+.chapter-select ol {
+  border-top: 1px solid var(--line);
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.chapter-select a {
+  display: block;
+  border-bottom: 0;
+}
 .retro {
   padding-bottom: 120px;
 }
-.retro section[id],
-.retro header[id] {
+.retro section[id] {
   scroll-margin-top: 48px;
 }
 .retro .prose {
@@ -84,7 +124,8 @@
 
 .chapter-heading {
   border-top: 1px solid var(--line);
-  padding-top: 72px;
+  margin-top: 72px;
+  padding-top: 120px;
   margin-bottom: 38px;
 }
 .retro .chapter-heading h2 {
@@ -298,6 +339,16 @@ body:has(.lightbox[open]) {
 }
 
 @media (max-width: 760px) {
+  .chapter-row {
+    display: none;
+  }
+  .chapter-select {
+    display: block;
+  }
+  .chapter-heading {
+    margin-top: 32px;
+    padding-top: 72px;
+  }
   .opening {
     grid-template-columns: 1fr;
     grid-template-areas: "title" "portrait" "prose";
