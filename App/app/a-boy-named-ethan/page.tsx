@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import PageShell from "../components/PageShell";
 import ChapterHeading from "./components/ChapterHeading";
 import ChapterNav from "./components/ChapterNav";
-import Compare from "./components/Compare";
 import Figure from "./components/Figure";
 import Prose from "./components/Prose";
 import StageGallery from "./components/StageGallery";
@@ -60,28 +59,31 @@ export default function Retrospective(): React.ReactElement {
             date="c. 2020"
             credit={{ label: "Jack Schaible" }}
           />
-          <Prose {...CHAPTER_1.commission} />
+          <Prose
+            heading={CHAPTER_1.commission.heading}
+            paragraphs={CHAPTER_1.commission.paragraphs}
+          />
+          <Figure
+            className="exhibit single"
+            media={getMedia("concept")}
+            sizes="(max-width: 760px) 88vw, 640px"
+            number="1.2"
+            text="Original character illustration."
+            date="c. 2020"
+            credit={{
+              label: "Davilade (Fiverr)",
+              href: "https://www.fiverr.com/davilade216",
+            }}
+          />
+          <Prose paragraphs={CHAPTER_1.commission.afterIllustration} />
           <Prose {...CHAPTER_1.moving} />
-          <Compare
-            label="Original illustration and first 3D model"
-            items={[
-              {
-                media: getMedia("concept"),
-                number: "1.2",
-                text: "Original character illustration.",
-                date: "c. 2020",
-                credit: {
-                  label: "Davilade (Fiverr)",
-                  href: "https://www.fiverr.com/davilade216",
-                },
-              },
-              {
-                media: getMedia("model"),
-                number: "1.3",
-                text: "The first commissioned 3D model.",
-                date: "c. 2020",
-              },
-            ]}
+          <Figure
+            className="exhibit single model"
+            media={getMedia("model")}
+            sizes="(max-width: 760px) 88vw, 480px"
+            number="1.3"
+            text="The first commissioned 3D model."
+            date="c. 2020"
           />
           <StageGallery
             title="Building a colony"
