@@ -1,7 +1,7 @@
 {
   "portrait": {
-    "source": "recovered/meridian/art_source/characters/ethan_lookdev_refs/personality_study_v03.png",
-    "crop": { "left": 0, "top": 0, "width": 447, "height": 692 },
+    "source": "supplied/opening-portrait/ethan-opening-portrait.webp",
+    "crop": { "left": 360, "top": 0, "width": 840, "height": 941 },
     "alt": "Portrait of Ethan: tousled blond hair and blue eyes, smiling with his chin resting on his hand, in a dark jacket with a green hood."
   },
   "environment": {
