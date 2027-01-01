@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import catalogue from "../content/media.json";
+import published from "../content/published.json";
 
 export type MediaId = keyof typeof catalogue;
 
@@ -12,21 +13,22 @@ export interface MediaFiles {
 
 export interface Media {
   alt: string;
-  /** Absent when derivatives haven't been generated (not yet cleared). */
+  /** Absent when the image is neither approved nor built for local preview. */
   files?: MediaFiles;
 }
 
-const manifestPath = path.join(
+type Manifest = Partial<Record<MediaId, MediaFiles>>;
+
+const previewPath = path.join(
   process.cwd(),
-  "public/media/a-boy-named-ethan/manifest.json",
+  "public/ethan-preview/manifest.json",
 );
 
 /** Server-only: resolved at build time. */
 export function getMedia(id: MediaId): Media {
-  const manifest = existsSync(manifestPath)
-    ? (JSON.parse(readFileSync(manifestPath, "utf8")) as Partial<
-        Record<MediaId, MediaFiles>
-      >)
+  const preview = existsSync(previewPath)
+    ? (JSON.parse(readFileSync(previewPath, "utf8")) as Manifest)
     : {};
-  return { alt: catalogue[id].alt, files: manifest[id] };
+  const files = preview[id] ?? (published as Manifest)[id];
+  return { alt: catalogue[id].alt, files };
 }

@@ -41,5 +41,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Retrospective derivatives: uncommitted until cleared for publication
-/public/media/a-boy-named-ethan/
+# Retrospective media not yet approved for publication (approved: public/ethan/)
+/public/ethan-preview/
