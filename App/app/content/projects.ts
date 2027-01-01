@@ -186,6 +186,13 @@ const projects: Project[] = [
         ],
       },
     ],
+    links: [
+      {
+        label: "Read the retrospective",
+        href: "/a-boy-named-ethan",
+        kind: "site",
+      },
+    ],
     notes: [
       "Retrospective in development. Original concept illustration commissioned from Davilade. Historical dates and additional artwork credits to be verified.",
     ],

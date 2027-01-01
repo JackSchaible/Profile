@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Retrospective derivatives: uncommitted until cleared for publication
+/public/media/a-boy-named-ethan/

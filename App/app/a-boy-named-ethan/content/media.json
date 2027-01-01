@@ -1,0 +1,32 @@
+{
+  "portrait": {
+    "source": "recovered/meridian/art_source/characters/ethan_lookdev_refs/personality_study_v03.png",
+    "crop": { "left": 0, "top": 0, "width": 447, "height": 692 },
+    "alt": "Portrait of Ethan: tousled blond hair and blue eyes, smiling with his chin resting on his hand, in a dark jacket with a green hood."
+  },
+  "environment": {
+    "source": "supplied/Assets/01 Homestead/procgen-building.webp",
+    "alt": "A grey building on stilts standing on green, procedurally generated terrain in the Homestead prototype."
+  },
+  "concept": {
+    "source": "supplied/Assets/02 Original concept/Ethan -neutral-.webp",
+    "alt": "Illustration of Ethan from the front and back: short blond hair, a dark jacket with a green hood, a shoulder strap and grey boots."
+  },
+  "model": {
+    "source": "supplied/Assets/01 Homestead/original-ethan.webp",
+    "crop": { "left": 230, "top": 150, "width": 740, "height": 920 },
+    "alt": "The first 3D model of Ethan, standing with his arms outstretched against a plain grey background."
+  },
+  "sketchSide": {
+    "source": "supplied/Assets/01 Homestead/live-work-side.webp",
+    "alt": "Pencil sketch of the side of the live-work building, a box with a window standing on two jointed legs."
+  },
+  "sketchFront": {
+    "source": "supplied/Assets/01 Homestead/live-work-front.webp",
+    "alt": "Pencil sketch of the front of the live-work building, showing a door, rails and two jointed legs."
+  },
+  "building": {
+    "source": "supplied/Assets/01 Homestead/building_angle.webp",
+    "alt": "3D model of the live-work building: a grey box with rails, on jointed legs, with a ramp to the ground."
+  }
+}
