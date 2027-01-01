@@ -84,6 +84,10 @@ export default function Retrospective(): React.ReactElement {
             number="1.3"
             text="The first commissioned 3D model."
             date="c. 2020"
+            credit={{
+              label: "van.jo.bi (Instagram)",
+              href: "https://www.instagram.com/van.jo.bi/",
+            }}
           />
           <StageGallery
             title="Building a colony"
